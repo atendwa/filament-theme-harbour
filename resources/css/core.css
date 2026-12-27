@@ -326,6 +326,33 @@
 ) {
     color: var(--sk-ink-2);
 }
+/* Long lines are hard to read, and a last line of one word looks lost. */
+:is(
+    .fi-header-subheading,
+    .fi-section-header-description,
+    .fi-ta-header-description,
+    .fi-modal-description,
+    .fi-callout-description,
+    .fi-ta-text-description,
+    .fi-in-text-item,
+    .fi-sc-text
+) {
+    max-width: 48rem;
+    text-wrap: balance;
+}
+.fi-empty-state-description {
+    text-wrap: balance;
+}
+/* Room between a heading and its description. */
+:is(
+    .fi-header-heading + .fi-header-subheading,
+    .fi-section-header-heading + .fi-section-header-description,
+    .fi-ta-header-heading + .fi-ta-header-description,
+    .fi-modal-heading + .fi-modal-description,
+    .fi-empty-state-heading + .fi-empty-state-description
+) {
+    padding-top: 2px;
+}
 
 :is(
     .fi-breadcrumbs-item-label,
@@ -1491,7 +1518,7 @@ a.fi-wi-stats-overview-stat {
 }
 
 .sk-meter {
-    height: var(--sk-meter-height, 0.5rem);
+    height: var(--sk-meter-height, 6.5px);
     border-radius: var(--sk-meter-radius, 999px);
     background: var(--sk-meter-track, var(--sk-line));
     mask: var(--sk-meter-mask, none);

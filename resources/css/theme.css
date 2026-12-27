@@ -252,6 +252,10 @@ a.fi-wi-stats-overview-stat:hover {
     box-shadow: none;
     padding: 3px;
 }
+.fi-btn-group > .fi-btn ~ .fi-btn {
+    margin-inline-start: 0;
+}
+
 .fi-btn-group > .fi-btn,
 .fi-btn-group > .fi-btn:is(label, [aria-pressed]) {
     border-radius: 999px !important;

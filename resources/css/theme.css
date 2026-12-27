@@ -1,0 +1,377 @@
+@import './core.css';
+@import './appearance.css';
+
+:root.fi {
+    --h-accent: 205;
+    --c-accent: 0.095;
+    --sk-x: 0.52;
+    --sk-font: 'Onest Variable';
+    --sk-heading: 'Outfit Variable';
+    --sk-x-heading: 0.49;
+    --sk-heading-spacing: -0.015em;
+
+    --sk-chart-width: 2.5;
+    --sk-chart-radius: 9;
+    --sk-chart-grid: dashed;
+    --sk-chart-arc: 8;
+    --sk-chart-gap: 3;
+    --sk-chart-bar-width: 28;
+
+    --h-frame: var(--h-accent);
+    --c-frame: calc(var(--c-accent) * 0.5);
+    --h-gray: var(--h-frame);
+    --c-gray: min(0.022, var(--c-accent));
+    --h-danger: 25;
+    --c-danger: 0.19;
+    --h-warning: 75;
+    --c-warning: 0.14;
+    --h-success: 155;
+    --c-success: 0.13;
+    --h-info: 255;
+    --c-info: 0.15;
+
+    --sk-frame: oklch(0.31 var(--c-frame) var(--h-frame));
+    --sk-frame-2: oklch(0.38 var(--c-frame) var(--h-frame));
+    --sk-glow: oklch(0.83 0.13 75);
+
+    --text-xs: 0.875rem;
+
+    --sk-heading-weight: 500;
+    --sk-nav-active: 400;
+    --sk-button-weight: 400;
+    --sk-radius-card: 20px;
+    --sk-radius-control: 12px;
+    --sk-radius-button: 999px;
+    --sk-radius-item: 10px;
+    --sk-radius-badge: 999px;
+    --sk-page: oklch(0.962 0.009 var(--h-frame));
+    --sk-tint: oklch(0.962 0.009 var(--h-frame));
+    --sk-hover: oklch(0.945 0.013 var(--h-frame));
+    --sk-active: oklch(0.925 0.035 var(--h-frame));
+    --sk-line: oklch(0.895 0.013 var(--h-frame));
+    --sk-line-strong: oklch(0.62 0.025 var(--h-frame));
+    --sk-field: oklch(0.968 0.008 var(--h-frame));
+    --sk-control: inset 0 0 0 1px oklch(0.66 0.025 var(--h-frame));
+    --sk-card: 0 1px 2px oklch(0.3 0.05 var(--h-frame) / 0.07), 0 10px 28px -14px oklch(0.3 0.05 var(--h-frame) / 0.22);
+    --sk-float: 0 2px 6px oklch(0.3 0.05 var(--h-frame) / 0.1), 0 24px 56px -12px oklch(0.3 0.05 var(--h-frame) / 0.34);
+    --sk-shade: oklch(0.24 0.05 var(--h-frame) / 0.55);
+    --sk-head: var(--sk-tint);
+    --sk-stripe: transparent;
+    --sk-button: oklch(0.93 0.016 var(--h-frame));
+    --sk-button-line: none;
+    --sk-tooltip: var(--sk-frame);
+
+    --sk-bar: transparent;
+    --sk-bar-line: transparent;
+    --sk-side: transparent;
+    --sk-side-line: transparent;
+    --sk-bar-ink: oklch(0.9 0.02 var(--h-frame));
+    --sk-bar-icon: oklch(0.78 0.035 var(--h-frame));
+    --sk-bar-hover: oklch(1 0 0 / 0.09);
+    --sk-bar-active: oklch(0.97 0.01 var(--h-frame));
+    --sk-bar-active-ink: oklch(0.3 0.06 var(--h-frame));
+}
+:root.fi.dark {
+    --sk-frame: oklch(0.155 0.022 var(--h-frame));
+    --sk-page: oklch(0.215 0.022 var(--h-frame));
+    --sk-surface: oklch(0.258 0.025 var(--h-frame));
+    --sk-raised: oklch(0.295 0.028 var(--h-frame));
+    --sk-tint: oklch(0.3 0.026 var(--h-frame));
+    --sk-hover: oklch(0.32 0.03 var(--h-frame));
+    --sk-active: oklch(0.38 0.055 var(--h-frame));
+    --sk-line: oklch(0.35 0.026 var(--h-frame));
+    --sk-field: oklch(0.225 0.022 var(--h-frame));
+    --sk-button: oklch(0.35 0.03 var(--h-frame));
+    --sk-control: inset 0 0 0 1px oklch(0.55 0.03 var(--h-frame));
+    --sk-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.6);
+    --sk-shade: rgb(0 0 0 / 0.6);
+    --sk-tooltip: var(--gray-100);
+}
+
+.fi-body:is(.fi-body-has-topbar, .fi-body-has-navigation) {
+    background-color: var(--sk-frame);
+}
+.fi-topbar-ctn {
+    background-color: var(--sk-frame);
+}
+.fi-main-ctn {
+    background-color: var(--sk-page);
+    border-radius: 28px 28px 0 0;
+}
+.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
+    border-radius: 28px 0 0 0;
+}
+.fi-body-has-topbar .fi-topbar {
+    min-height: 4.25rem;
+}
+.fi-body {
+    --topbar-height: 4.25rem;
+}
+.fi-main {
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.fi-topbar .fi-logo-light:has(+ .fi-logo-dark),
+.fi-sidebar .fi-logo-light:has(+ .fi-logo-dark) {
+    display: none;
+}
+.fi-topbar .fi-logo-light + .fi-logo-dark,
+.fi-sidebar .fi-logo-light + .fi-logo-dark {
+    display: flex;
+}
+.fi-topbar .fi-logo,
+.fi-sidebar .fi-logo {
+    color: #fff;
+}
+
+.fi-topbar-item-btn {
+    border-radius: 999px;
+}
+.fi-topbar-item.fi-active .fi-topbar-item-btn {
+    padding-inline: 14px;
+}
+.fi-sidebar-item-btn {
+    border-radius: 14px;
+}
+.fi-topbar-item.fi-active .fi-badge,
+.fi-sidebar-item.fi-active .fi-badge {
+    background-color: var(--sk-glow);
+    color: oklch(0.27 0.05 60);
+}
+.fi-topbar .fi-topbar-item:not(.fi-active) .fi-badge,
+.fi-main-sidebar .fi-sidebar-item:not(.fi-active) .fi-badge {
+    background-color: oklch(1 0 0 / 0.16);
+    color: #fff;
+}
+.fi-topbar :is(.fi-icon-btn, .fi-user-menu-trigger):focus-visible,
+.fi-topbar-item-btn:focus-visible,
+.fi-main-sidebar .fi-sidebar-item-btn:focus-visible {
+    outline-color: var(--sk-glow);
+}
+.fi-main-sidebar .fi-sidebar-group-label {
+    color: #fff;
+}
+.fi-main-sidebar.fi-sidebar-open {
+    background-color: var(--sk-frame);
+}
+.fi-page-sub-navigation-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--sk-surface);
+    box-shadow: var(--sk-card);
+}
+.fi-page-sub-navigation-sidebar {
+    --sk-bar-active-ink: var(--sk-link);
+}
+.fi-page-sub-navigation-sidebar .fi-sidebar-item-btn {
+    min-height: 42px;
+}
+
+.fi-section > .fi-section-header {
+    padding: 1.125rem 1.5rem;
+}
+.fi-section .fi-section:not(.fi-section-not-contained),
+.fi-fo-repeater-item,
+.fi-fo-builder .fi-fo-builder-items .fi-fo-builder-item.fi-fo-builder-item,
+.fi-in-repeatable.fi-contained .fi-in-repeatable-item {
+    background-color: var(--sk-tint);
+    box-shadow: none;
+    border-radius: 16px;
+}
+.fi-main a.bg-white.ring-1.shadow-sm {
+    border-radius: 18px;
+}
+.fi-main a.bg-white.ring-1.shadow-sm:hover,
+a.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sk-float);
+}
+.fi-fieldset:not(.fi-fieldset-not-contained) {
+    border: 0;
+    background-color: var(--sk-tint);
+    padding-top: 1rem;
+    position: relative;
+}
+.fi-fieldset:not(.fi-fieldset-not-contained) > legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 0.75rem;
+    padding: 0;
+}
+.fi-fieldset:not(.fi-fieldset-not-contained) > legend + * {
+    clear: both;
+}
+
+.fi-section.fi-secondary:not(.fi-section-not-contained, .fi-aside) {
+    background-color: var(--sk-button);
+    box-shadow: none;
+}
+.fi-in-key-value,
+.fi-fo-table-repeater > table {
+    box-shadow: 0 0 0 1px var(--sk-line);
+    border-radius: 14px;
+}
+
+.fi-wi-stats-overview-stat {
+    padding: 1.25rem 1.5rem;
+}
+.fi-wi-stats-overview-stat-value {
+    font-size: 2.375rem;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+}
+
+.fi-btn,
+.fi-btn-group {
+    border-radius: 999px;
+}
+.fi-btn {
+    padding-inline: 1.125rem;
+}
+.fi-btn.fi-size-sm {
+    padding-inline: 0.875rem;
+}
+.fi-btn.fi-size-xs {
+    padding-inline: 0.75rem;
+}
+.fi-btn:not(.fi-disabled, [disabled]):active {
+    transform: scale(0.97);
+}
+.fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+}
+.fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn) {
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+}
+.fi-icon-btn {
+    border-radius: 999px;
+}
+.fi-btn-group {
+    background-color: var(--sk-button);
+    box-shadow: none;
+    padding: 3px;
+}
+.fi-btn-group > .fi-btn,
+.fi-btn-group > .fi-btn:is(label, [aria-pressed]) {
+    border-radius: 999px !important;
+    box-shadow: none;
+    background-color: transparent;
+}
+.fi-btn-group > .fi-btn:is(label, [aria-pressed]):not(input:checked + label, [aria-pressed='true']) {
+    box-shadow: none;
+    background-color: transparent;
+}
+.fi-btn-group > .fi-btn.fi-color:not(label, [aria-pressed]) {
+    background-color: var(--bg);
+}
+.fi-btn-group input:checked + .fi-btn,
+.fi-btn-group > .fi-btn[aria-pressed='true'] {
+    background-color: var(--sk-accent) !important;
+}
+.fi-badge {
+    padding-inline: 0.625rem;
+}
+
+.fi-tabs:not(.fi-contained) {
+    gap: 2px;
+    margin-inline: 0;
+    padding: 4px;
+    width: fit-content;
+    border-radius: 999px;
+    background-color: oklch(0.915 0.016 var(--h-frame));
+    box-shadow: none;
+}
+.dark .fi-tabs:not(.fi-contained) {
+    background-color: oklch(0.165 0.02 var(--h-frame));
+}
+.fi-tabs:not(.fi-contained) .fi-tabs-item {
+    border-radius: 999px;
+    padding-inline: 1.125rem;
+}
+.fi-tabs:not(.fi-contained) {
+    --sk-tab: var(--sk-surface);
+    --sk-tab-shadow: 0 1px 3px oklch(0.3 0.05 var(--h-frame) / 0.18);
+    --sk-tab-radius: 999px;
+}
+.dark .fi-tabs:not(.fi-contained) {
+    --sk-tab: oklch(0.36 0.035 var(--h-frame));
+}
+.fi-tabs.fi-contained {
+    padding: 0.75rem 1rem;
+}
+.fi-tabs.fi-vertical:not(.fi-contained) {
+    border-radius: 20px;
+}
+
+.fi-ta-table > thead > tr > * {
+    font-size: 0.875rem;
+    color: var(--sk-ink-3);
+}
+.fi-ta-table > thead > tr > .fi-ta-header-cell .fi-ta-header-cell-sort-btn {
+    color: inherit;
+}
+.fi-ta-table > thead > tr > .fi-ta-header-cell.fi-ta-header-cell-sorted {
+    color: var(--sk-link);
+}
+.fi-ta-row.fi-selected > :first-child {
+    box-shadow: none;
+}
+
+.fi-input-wrp:not(.fi-disabled, .fi-invalid):hover {
+    background-color: var(--sk-surface);
+}
+.fi-input-wrp:not(.fi-disabled):not(:has(.fi-input-wrp-actions :focus)):focus-within {
+    background-color: var(--sk-surface);
+    box-shadow:
+        inset 0 0 0 2px var(--sk-focus),
+        0 0 0 4px color-mix(in oklab, var(--sk-focus) 18%, transparent);
+}
+.fi-body .noUi-target {
+    overflow: visible;
+}
+
+.fi-callout.fi-color {
+    box-shadow: none;
+    background-color: var(--color-100);
+}
+.dark .fi-callout.fi-color {
+    box-shadow: none;
+    background-color: color-mix(in oklab, var(--color-400) 16%, var(--sk-surface));
+}
+.fi-modal:not(.fi-modal-slide-over, .fi-width-screen) > .fi-modal-window-ctn > .fi-modal-window {
+    border-radius: 24px;
+}
+.fi-modal.fi-modal-slide-over > .fi-modal-window-ctn > .fi-modal-window {
+    height: calc(100dvh - 1.5rem) !important;
+    margin-block: 0.75rem;
+    margin-inline-end: 0.75rem;
+    border-radius: 24px;
+}
+.fi-dropdown-panel {
+    border-radius: 16px;
+}
+
+:root.fi {
+    --rock: oklch(0.23 var(--c-frame) var(--h-frame));
+    --tower: oklch(0.86 0.02 var(--h-frame));
+    --sea-mark: oklch(0.95 0.015 var(--h-frame));
+    --sea-1: oklch(0.38 calc(var(--c-frame) * 1.1) var(--h-frame));
+    --sea-2: oklch(0.43 calc(var(--c-frame) * 1.2) var(--h-frame));
+    --sea-3: oklch(0.49 calc(var(--c-frame) * 1.3) var(--h-frame));
+}
+:root.fi.dark {
+    --rock: oklch(0.1 0.015 var(--h-frame));
+    --tower: oklch(0.6 0.02 var(--h-frame));
+    --sea-mark: oklch(0.9 0.02 var(--h-frame));
+    --sea-1: oklch(0.205 0.03 var(--h-frame));
+    --sea-2: oklch(0.24 0.035 var(--h-frame));
+    --sea-3: oklch(0.28 0.04 var(--h-frame));
+}
+.fi-simple-layout:has(.sk-backdrop) {
+    background-color: var(--sk-frame);
+}
+.fi-simple-layout:has(.sk-backdrop) .fi-simple-main {
+    border-radius: 28px;
+    box-shadow: 0 30px 70px -24px oklch(0.12 0.04 var(--h-frame) / 0.7);
+}

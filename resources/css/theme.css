@@ -51,7 +51,6 @@
     --sk-line: oklch(0.895 0.013 var(--h-frame));
     --sk-line-strong: oklch(0.62 0.025 var(--h-frame));
     --sk-field: oklch(0.968 0.008 var(--h-frame));
-    --sk-control: inset 0 0 0 1px oklch(0.66 0.025 var(--h-frame));
     --sk-card: 0 1px 2px oklch(0.3 0.05 var(--h-frame) / 0.07), 0 10px 28px -14px oklch(0.3 0.05 var(--h-frame) / 0.22);
     --sk-float: 0 2px 6px oklch(0.3 0.05 var(--h-frame) / 0.1), 0 24px 56px -12px oklch(0.3 0.05 var(--h-frame) / 0.34);
     --sk-shade: oklch(0.24 0.05 var(--h-frame) / 0.55);
@@ -82,7 +81,6 @@
     --sk-line: oklch(0.35 0.026 var(--h-frame));
     --sk-field: oklch(0.225 0.022 var(--h-frame));
     --sk-button: oklch(0.35 0.03 var(--h-frame));
-    --sk-control: inset 0 0 0 1px oklch(0.55 0.03 var(--h-frame));
     --sk-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.6);
     --sk-shade: rgb(0 0 0 / 0.6);
     --sk-tooltip: var(--gray-100);
@@ -100,6 +98,23 @@
 }
 .fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
     border-radius: 28px 0 0 0;
+}
+.fi-body-has-topbar .fi-main-ctn::before {
+    --corner: transparent 27.5px, var(--sk-frame) 28.5px;
+    content: '';
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 19;
+    flex: none;
+    height: 28px;
+    margin-bottom: -28px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 100% 100%, var(--corner)) 0 0 / 28px 28px no-repeat,
+        radial-gradient(circle at 0 100%, var(--corner)) 100% 0 / var(--corner-end, 28px) 28px no-repeat;
+}
+.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
+    --corner-end: 0;
 }
 .fi-body-has-topbar .fi-topbar {
     min-height: 4.25rem;

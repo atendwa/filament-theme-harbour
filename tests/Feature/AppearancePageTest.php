@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use Atendwa\HarbourTheme\Font;
-use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Look;
 use Atendwa\HarbourTheme\Pages\AppearancePage;
+use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Tests\Fixtures\SettingsCluster;
 use Atendwa\HarbourTheme\Tests\Fixtures\User;
 use Filament\Actions\Testing\TestAction;

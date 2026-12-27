@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Atendwa\HarbourTheme\Font;
-use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Look;
+use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Illuminate\Support\Facades\Schema;
 
 it('dresses the login page and the pages behind it', function (): void {

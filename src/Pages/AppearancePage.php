@@ -6,8 +6,8 @@ namespace Atendwa\HarbourTheme\Pages;
 
 use Atendwa\HarbourTheme\Accent;
 use Atendwa\HarbourTheme\Font;
-use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Look;
+use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Themes;
 use BackedEnum;
 use Filament\Actions\Action;

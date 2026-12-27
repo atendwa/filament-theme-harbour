@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Atendwa\HarbourTheme\Pages\AppearancePage;
 use Atendwa\HarbourTheme\HarbourThemePlugin;
+use Atendwa\HarbourTheme\Pages\AppearancePage;
 use Atendwa\HarbourTheme\Tests\Fixtures\OtherTheme;
 use Livewire\Livewire;
 

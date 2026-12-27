@@ -17,6 +17,8 @@ All notable changes to `atendwa/filament-theme-harbour` are documented here, in 
 - Fields, editors, search boxes and buttons have the light line of a card.
 - Charts mark the last point of a line and show fewer dates.
 - The side menu has more room and paler icons.
+- A card that is a link gets a light coloured line when you point at it, and no longer a large shadow.
+- Grey buttons have a light line round them.
 
 ### Fixed
 

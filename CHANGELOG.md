@@ -13,6 +13,7 @@ All notable changes to `atendwa/filament-theme-harbour` are documented here, in 
 
 ### Changed
 
+- Descriptions stay within a readable width and break into even lines, and meters are thinner.
 - Icons beside words are paler than the words, code is as large as the text around it, and pointing at a row or an entry gives a lighter colour.
 - The rounded corners of the page stay in place while it scrolls.
 - Fields, editors, search boxes and buttons have the light line of a card.

@@ -22,5 +22,6 @@ All notable changes to `atendwa/filament-theme-harbour` are documented here, in 
 
 ### Fixed
 
+- Widgets beside each other have the same height.
 - The top and bottom of a window follow its round corners.
 - The horizontal scroll bar of a table stays within the card.

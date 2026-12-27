@@ -57,7 +57,7 @@
     --sk-head: var(--sk-tint);
     --sk-stripe: transparent;
     --sk-button: oklch(0.93 0.016 var(--h-frame));
-    --sk-button-line: none;
+    --sk-button-line: inset 0 0 0 1px oklch(0.985 0.006 var(--h-frame));
     --sk-tooltip: var(--sk-frame);
 
     --sk-bar: transparent;
@@ -81,6 +81,7 @@
     --sk-line: oklch(0.35 0.026 var(--h-frame));
     --sk-field: oklch(0.225 0.022 var(--h-frame));
     --sk-button: oklch(0.35 0.03 var(--h-frame));
+    --sk-button-line: inset 0 0 0 1px oklch(0.42 0.032 var(--h-frame));
     --sk-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.6);
     --sk-shade: rgb(0 0 0 / 0.6);
     --sk-tooltip: var(--gray-100);
@@ -194,10 +195,10 @@
 .fi-main a.bg-white.ring-1.shadow-sm {
     border-radius: 18px;
 }
-.fi-main a.bg-white.ring-1.shadow-sm:hover,
 a.fi-wi-stats-overview-stat:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--sk-float);
+    box-shadow:
+        inset 0 0 0 1px color-mix(in oklab, var(--sk-accent) 32%, var(--sk-line)),
+        var(--sk-card);
 }
 .fi-fieldset:not(.fi-fieldset-not-contained) {
     border: 0;

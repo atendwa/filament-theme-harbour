@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Atendwa\HarbourTheme\ErrorPage;
-use Atendwa\HarbourTheme\Look;
 use Atendwa\HarbourTheme\HarbourThemePlugin;
+use Atendwa\HarbourTheme\Look;
 use Atendwa\HarbourTheme\Tests\Fixtures\OtherTheme;
 use Filament\Contracts\Plugin;
 use Filament\Panel;

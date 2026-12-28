@@ -13,6 +13,7 @@ All notable changes to `atendwa/filament-theme-harbour` are documented here, in 
 
 ### Changed
 
+- On a phone the login card keeps a margin on both sides.
 - A heading and its description have a little more room between them.
 - Descriptions stay within a readable width and break into even lines, and meters are thinner.
 - Icons beside words are paler than the words, code is as large as the text around it, and pointing at a row or an entry gives a lighter colour.

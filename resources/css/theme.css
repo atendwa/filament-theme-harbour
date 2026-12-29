@@ -234,6 +234,7 @@ a.fi-wi-stats-overview-stat:hover {
 }
 
 .fi-wi-stats-overview-stat {
+    --sk-stat-y: 1.25rem;
     padding: 1.25rem 1.5rem;
 }
 .fi-wi-stats-overview-stat-value {

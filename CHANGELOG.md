@@ -26,6 +26,7 @@ All notable changes to `atendwa/filament-theme-harbour` are documented here, in 
 
 ### Fixed
 
+- The small chart in a card of figures stays inside the card.
 - Screen readers count the groups of the menu as part of it.
 - The last row of a table keeps its corners in Firefox.
 - An empty table keeps the ends of its head in Firefox.

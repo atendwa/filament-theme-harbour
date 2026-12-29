@@ -19,4 +19,9 @@ final class Theme
     public const float HUE = 205;
 
     public const float STRENGTH = .095;
+
+    /**
+     * Whether the login page has the picture of the error pages behind it. One that stands beside the form is only for errors.
+     */
+    public const bool PICTURE_ON_LOGIN = true;
 }

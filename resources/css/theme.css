@@ -46,19 +46,19 @@
     --sk-radius-badge: 999px;
     --sk-page: oklch(0.962 0.009 var(--h-frame));
     --sk-tint: oklch(0.962 0.009 var(--h-frame));
-    --sk-hover: oklch(0.945 0.013 var(--h-frame));
+    --sk-hover: oklch(0.967 0.009 var(--h-frame));
+    --sk-row-hover: oklch(0.984 0.005 var(--h-frame));
     --sk-active: oklch(0.925 0.035 var(--h-frame));
     --sk-line: oklch(0.895 0.013 var(--h-frame));
     --sk-line-strong: oklch(0.62 0.025 var(--h-frame));
     --sk-field: oklch(0.968 0.008 var(--h-frame));
-    --sk-control: inset 0 0 0 1px oklch(0.66 0.025 var(--h-frame));
     --sk-card: 0 1px 2px oklch(0.3 0.05 var(--h-frame) / 0.07), 0 10px 28px -14px oklch(0.3 0.05 var(--h-frame) / 0.22);
     --sk-float: 0 2px 6px oklch(0.3 0.05 var(--h-frame) / 0.1), 0 24px 56px -12px oklch(0.3 0.05 var(--h-frame) / 0.34);
     --sk-shade: oklch(0.24 0.05 var(--h-frame) / 0.55);
     --sk-head: var(--sk-tint);
     --sk-stripe: transparent;
-    --sk-button: oklch(0.93 0.016 var(--h-frame));
-    --sk-button-line: none;
+    --sk-button: oklch(0.944 0.013 var(--h-frame));
+    --sk-button-line: inset 0 0 0 1px oklch(0.985 0.006 var(--h-frame));
     --sk-tooltip: var(--sk-frame);
 
     --sk-bar: transparent;
@@ -78,14 +78,20 @@
     --sk-raised: oklch(0.295 0.028 var(--h-frame));
     --sk-tint: oklch(0.3 0.026 var(--h-frame));
     --sk-hover: oklch(0.32 0.03 var(--h-frame));
+    --sk-row-hover: oklch(0.277 0.025 var(--h-frame));
     --sk-active: oklch(0.38 0.055 var(--h-frame));
     --sk-line: oklch(0.35 0.026 var(--h-frame));
     --sk-field: oklch(0.225 0.022 var(--h-frame));
     --sk-button: oklch(0.35 0.03 var(--h-frame));
-    --sk-control: inset 0 0 0 1px oklch(0.55 0.03 var(--h-frame));
+    --sk-button-line: inset 0 0 0 1px oklch(0.42 0.032 var(--h-frame));
     --sk-card: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.6);
     --sk-shade: rgb(0 0 0 / 0.6);
     --sk-tooltip: var(--gray-100);
+}
+/* On a white card the grey of a button is heavy, so there it is that of a field. */
+:root.fi:not(.dark) :is(.fi-section, .fi-ta-ctn, .fi-modal-window) {
+    --sk-button: var(--sk-field);
+    --sk-hover: oklch(0.95 0.011 var(--h-frame));
 }
 
 .fi-body:is(.fi-body-has-topbar, .fi-body-has-navigation) {
@@ -100,6 +106,23 @@
 }
 .fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
     border-radius: 28px 0 0 0;
+}
+.fi-body-has-topbar .fi-main-ctn::before {
+    --corner: transparent 27.5px, var(--sk-frame) 28.5px;
+    content: '';
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 19;
+    flex: none;
+    height: 28px;
+    margin-bottom: -28px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 100% 100%, var(--corner)) 0 0 / 28px 28px no-repeat,
+        radial-gradient(circle at 0 100%, var(--corner)) 100% 0 / var(--corner-end, 28px) 28px no-repeat;
+}
+.fi-body-has-navigation:not(.fi-body-has-top-navigation) .fi-main-ctn {
+    --corner-end: 0;
 }
 .fi-body-has-topbar .fi-topbar {
     min-height: 4.25rem;
@@ -179,10 +202,10 @@
 .fi-main a.bg-white.ring-1.shadow-sm {
     border-radius: 18px;
 }
-.fi-main a.bg-white.ring-1.shadow-sm:hover,
 a.fi-wi-stats-overview-stat:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--sk-float);
+    box-shadow:
+        inset 0 0 0 1px color-mix(in oklab, var(--sk-accent) 32%, var(--sk-line)),
+        var(--sk-card);
 }
 .fi-fieldset:not(.fi-fieldset-not-contained) {
     border: 0;
@@ -211,6 +234,7 @@ a.fi-wi-stats-overview-stat:hover {
 }
 
 .fi-wi-stats-overview-stat {
+    --sk-stat-y: 1.25rem;
     padding: 1.25rem 1.5rem;
 }
 .fi-wi-stats-overview-stat-value {
@@ -252,6 +276,10 @@ a.fi-wi-stats-overview-stat:hover {
     box-shadow: none;
     padding: 3px;
 }
+.fi-btn-group > .fi-btn ~ .fi-btn {
+    margin-inline-start: 0;
+}
+
 .fi-btn-group > .fi-btn,
 .fi-btn-group > .fi-btn:is(label, [aria-pressed]) {
     border-radius: 999px !important;

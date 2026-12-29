@@ -12,6 +12,10 @@
         "appearance"
     ],
     "homepage": "https://github.com/atendwa/filament-theme-harbour",
+    "support": {
+        "issues": "https://github.com/atendwa/filament-theme-harbour/issues",
+        "source": "https://github.com/atendwa/filament-theme-harbour"
+    },
     "license": "MIT",
     "authors": [
         {

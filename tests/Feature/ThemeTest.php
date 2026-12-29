@@ -5,10 +5,13 @@ declare(strict_types=1);
 use Atendwa\HarbourTheme\Font;
 use Atendwa\HarbourTheme\HarbourThemePlugin;
 use Atendwa\HarbourTheme\Look;
+use Atendwa\HarbourTheme\Theme;
 use Illuminate\Support\Facades\Schema;
 
 it('dresses the login page and the pages behind it', function (): void {
-    $this->get('/office/login')->assertOk()->assertSee('harbour.css')->assertSee('harbour.js')->assertSee('sk-scene');
+    $login = $this->get('/office/login')->assertOk()->assertSee('harbour.css')->assertSee('harbour.js');
+
+    expect(str_contains((string) $login->getContent(), 'sk-scene'))->toBe(Theme::PICTURE_ON_LOGIN);
 
     $this->signIn();
 

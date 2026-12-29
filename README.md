@@ -10,11 +10,26 @@
 
 A Filament theme: a deep frame around soft, rounded cards and pill buttons, in light and dark mode.
 
+<img class="filament-hidden" src="https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/cover.jpg" alt="The Harbour theme for Filament">
+
 ![The dashboard in the Harbour theme](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/dashboard.jpg)
 
 ![The same dashboard in dark mode](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/dashboard-dark.jpg)
 
-![The login page](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/login.jpg)
+| Tables | Records |
+|---|---|
+| ![A table with tabs, badges and stacked columns](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/table.jpg) | ![A record with its details on cards](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/record.jpg) |
+
+| Forms | Filters open from the side |
+|---|---|
+| ![A form with sections and a repeater](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/form.jpg) | ![The filters of a table in a panel at the side](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/filters.jpg) |
+
+| Tables in dark mode | The login page |
+|---|---|
+| ![The same table in dark mode](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/table-dark.jpg) | ![The login page](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/login.jpg) |
+
+[Every component on one page](https://github.com/atendwa/filament-theme-harbour/blob/develop/art/components.jpg), also
+[in dark mode](https://github.com/atendwa/filament-theme-harbour/blob/develop/art/components-dark.jpg), and [on a phone](https://github.com/atendwa/filament-theme-harbour/blob/develop/art/phone.jpg).
 
 It styles every component of Filament, the login page, charts and, if you want, the error pages. It works beside a custom theme of your own.
 
@@ -50,6 +65,8 @@ $panel->plugin(
 ### Who may change the appearance
 
 The plugin adds an Appearance page, where the accent colour and the fonts are chosen. A choice holds for everyone who uses the panel.
+
+![The Appearance page, with colours, fonts and an example](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/appearance.jpg)
 
 `authorize()` says who may open that page. Without it, the page is open in local development and closed everywhere else.
 
@@ -98,6 +115,8 @@ The fonts are Jost, Outfit, Urbanist, Figtree, Manrope, DM Sans, Onest, Geist an
 
 This draws the pages for errors such as 403, 404 and 500 in the theme, for the whole application. A view of your own in `resources/views/errors`
 comes first.
+
+![The page for error 404 in the theme](https://raw.githubusercontent.com/atendwa/filament-theme-harbour/develop/art/error.jpg)
 
 ### How the panel works
 
